@@ -5,6 +5,7 @@
 # Not covered: coverage, unit_tests (tools/setup_test.rs), macOS/Windows.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+export RUSTFLAGS="--deny warnings" # as the CI does, for every command
 run() { echo; echo "== $*"; "$@"; }
 
 run cargo fmt --all -- --check
